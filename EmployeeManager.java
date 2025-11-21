@@ -15,6 +15,7 @@ class Constats {
     public static final String ARG_DELETE = "d";
 
     public static final String MSG_NO_ARGS = "No arguments provided.";
+    public static final String MSG_INVALID_ARGS = "Invalid arguments provided.";
     public static final String MSG_LOADING = "Loading data ...";
     public static final String MSG_DATA_LOADED = "Data Loaded.";
     public static final String MSG_DATA_UPDATED = "Data Updated.";
@@ -172,6 +173,8 @@ public class EmployeeManager {
 
             }
             System.out.println(Constats.MSG_DATA_DELETED);
+        }else {
+            System.out.println(Constats.MSG_INVALID_ARGS);
         }
     }
 }
