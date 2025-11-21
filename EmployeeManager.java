@@ -58,19 +58,19 @@ public class EmployeeManager {
     }
 
     private static void addEmployee(String name) {
-        File f = new File("employees.txt");
-        if (f.length() > 0) appendToFile(", " + name);
+        File file = new File(Constats.EMPLOYEE_FILE);
+        if (file.length() > 0) appendToFile(Constats.COMMA_SPACE + name);
         else appendToFile(name);
     }
 
     public static void main(String[] args) {
 
         if (args.length == 0){
-            System.out.println("No arguments provided.");
+            System.out.println(Constats.MSG_NO_ARGS);
             return;
         }
         else if (args[0].equals("l")) {
-            System.out.println("Loading data ...");
+            System.out.println(Constats.MSG_LOADING);
             try {
                 String read = readFile();
                 String splitted[] = read.split(",");
@@ -80,9 +80,9 @@ public class EmployeeManager {
             }
             catch (Exception e) {
             }
-            System.out.println("Data Loaded.");
+            System.out.println(Constats.MSG_DATA_LOADED);
         } else if (args[0].equals("s")) {
-            System.out.println("Loading data ...");
+            System.out.println(Constats.MSG_LOADING);
             try {
                 String read = readFile();
                 System.out.println(read);
@@ -90,12 +90,12 @@ public class EmployeeManager {
                 Random rand = new Random();
                 int idx = rand.nextInt(splitted.length);
                 System.out.println(splitted[idx]);
-                System.out.println("Data Loaded.");
+                System.out.println(Constats.MSG_DATA_LOADED);
             } catch (Exception e) {
             }
 
         } else if (args[0].contains("+")) {
-            System.out.println("Loading data ...");
+            System.out.println(Constats.MSG_LOADING);
             try {
                 String name = args[0].substring(1);
                 addEmployee(name);
@@ -108,19 +108,18 @@ public class EmployeeManager {
             try {
                 String[] splitted = readEmployees();
                 boolean found = false;
-                String substring = args[0].substring(1);
                 for (int i = 0; i < splitted.length && !found; i++) {
-                    if (splitted[i].equals(substring)) {
-                        System.out.println("Employee found!");
+                    if (splitted[i].equals(args[0].substring(1).trim())) {
+                        System.out.println(Constats.MSG_EMPLOYEE_FOUND);
                         found = true;
                     }
                 }
             } catch (Exception e) {
             }
-            System.out.println("Data Loaded.");
+            System.out.println(Constats.MSG_DATA_LOADED);
 
         } else if (args[0].contains("c")) {
-            System.out.println("Loading data ...");
+            System.out.println(Constats.MSG_LOADING);
             try {
                 String read = readFile();
                 char[] chars = read.toCharArray();
@@ -136,28 +135,28 @@ public class EmployeeManager {
                         }
                     }
                 }
-                System.out.println(count + " word(s) found " + chars.length);
+                System.out.println(count + Constats.MSG_WORDS_FOUND);
             } catch (Exception e) {
             }
-            System.out.println("Data Loaded.");
+            System.out.println(Constats.MSG_DATA_LOADED);
 
         } else if (args[0].contains("u")) {
-            System.out.println("Loading data ...");
+            System.out.println(Constats.MSG_LOADING);
             try {
                 String[] splitted = readEmployees();
                 String substring = args[0].substring(1);
                 for (int i = 0; i < splitted.length; i++) {
                     if (splitted[i].equals(substring)) {
-                        splitted[i] = "Updated";
+                        splitted[i] = Constats.MSG_DATA_UPDATED;
                     }
                 }
                 writeEmployees(splitted);
             } catch (Exception e) {
             }
-            System.out.println("Data Updated.");
+            System.out.println(Constats.MSG_DATA_UPDATED);
 
         } else if (args[0].contains("d")) {
-            System.out.println("Loading data ...");
+            System.out.println(Constats.MSG_LOADING);
             try {
                 String[] splitted = readEmployees();
                 String substring = args[0].substring(1);
@@ -166,7 +165,7 @@ public class EmployeeManager {
                 writeEmployees(list.toArray(new String[0]));
             } catch (Exception e) {
             }
-            System.out.println("Data Deleted.");
+            System.out.println(Constats.MSG_DATA_DELETED);
         }
     }
 }
