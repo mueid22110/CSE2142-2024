@@ -1,6 +1,27 @@
 import java.io.*;
 import java.util.*;
+class Constats {
+    public static final String EMPLOYEE_FILE = "employees.txt";
+    public static final String COMMA = ",";
+    public static final String COMMA_SPACE = ", ";
+    public static final String SPACE = " ";
 
+    public static final String ARG_LOAD = "l";
+    public static final String ARG_SHOW = "s";
+    public static final String ARG_ADD = "+";
+    public static final String ARG_SEARCH = "?";
+    public static final String ARG_COUNT = "c";
+    public static final String ARG_UPDATE = "u";
+    public static final String ARG_DELETE = "d";
+
+    public static final String MSG_NO_ARGS = "No arguments provided.";
+    public static final String MSG_LOADING = "Loading data ...";
+    public static final String MSG_DATA_LOADED = "Data Loaded.";
+    public static final String MSG_DATA_UPDATED = "Data Updated.";
+    public static final String MSG_DATA_DELETED = "Data Deleted.";
+    public static final String MSG_EMPLOYEE_FOUND = "Employee found!";
+    public static final String MSG_WORDS_FOUND = " word(s) found ";
+}
 public class EmployeeManager {
 
     private static String readFile() {
