@@ -25,7 +25,7 @@ class Constats {
     public static final String MSG_WORDS_FOUND = " word(s) found ";
 }
 public class EmployeeManager {
-
+    // read file
     private static String readFile() {
         try (BufferedReader reader = new BufferedReader(
                 new InputStreamReader(new FileInputStream("employees.txt")))) {
@@ -34,7 +34,7 @@ public class EmployeeManager {
             return "";
         }
     }
-
+// write file   
     private static void writeFile(String content) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter("employees.txt"))) {
             writer.write(content);
@@ -58,7 +58,7 @@ public class EmployeeManager {
     private static void writeEmployees(String[] arr) {
         writeFile(String.join(",", arr));
     }
-
+// to add new employee
     private static void addEmployee(String name) {
         File file = new File(Constats.EMPLOYEE_FILE);
         if (file.length() > 0) appendToFile(Constats.COMMA_SPACE + name);
@@ -67,11 +67,11 @@ public class EmployeeManager {
 
     public static void main(String[] args) {
 
-        if (args.length == 0){
+        if (args.length == 0){ // no arguments
             System.out.println(Constats.MSG_NO_ARGS);
             return;
         }
-        else if (args[0].equals("l")) {
+        else if (args[0].equals("l")) { // load employees
             System.out.println(Constats.MSG_LOADING);
             try {
                 String read = readFile();
@@ -79,11 +79,12 @@ public class EmployeeManager {
                 for (String emp : splitted) {
                     System.out.println(emp);
                 }
+            System.out.println(Constats.MSG_DATA_LOADED);
+
             }
             catch (Exception e) {
             }
-            System.out.println(Constats.MSG_DATA_LOADED);
-        } else if (args[0].equals("s")) {
+        } else if (args[0].equals("s")) { // show random employee
             System.out.println(Constats.MSG_LOADING);
             try {
                 String read = readFile();
@@ -96,17 +97,18 @@ public class EmployeeManager {
             } catch (Exception e) {
             }
 
-        } else if (args[0].contains("+")) {
+        } else if (args[0].contains("+")) { //  add new employee
             System.out.println(Constats.MSG_LOADING);
             try {
                 String name = args[0].substring(1);
                 addEmployee(name);
+                System.out.println(Constats.MSG_DATA_LOADED);
             } catch (Exception e) {
             }
-            System.out.println("Data Loaded.");
+            
 
-        } else if (args[0].contains("?")) {
-            System.out.println("Loading data ...");
+        } else if (args[0].contains("?")) { // search employee
+            System.out.println(Constats.MSG_LOADING);
             try {
                 String[] splitted = readEmployees();
                 boolean found = false;
@@ -120,18 +122,19 @@ public class EmployeeManager {
                 }if (!found){
                     System.out.println(Constats.MSG_EMPLOYEE_NOT_FOUND);
                 }
+                System.out.println(Constats.MSG_DATA_LOADED);
             } catch (Exception e) {
             }
-            System.out.println(Constats.MSG_DATA_LOADED);
+            
 
-        } else if (args[0].contains("c")) {
+        } else if (args[0].contains("c")) { // count employees
             System.out.println(Constats.MSG_LOADING);
             try {
                 String read = readFile();
                 char[] chars = read.toCharArray();
                 boolean inWord = false;
                 int count = 0;
-                for (char c : chars) {
+                for (char c : chars) { // count operation begins
                     if (c == ',') {
                         if (!inWord) {
                             count++;
@@ -140,11 +143,12 @@ public class EmployeeManager {
                             inWord = false;
                         }
                     }
-                }count++;
+                }count++; // for the last word
                 System.out.println(count + Constats.MSG_WORDS_FOUND);
+                System.out.println(Constats.MSG_DATA_LOADED);
             } catch (Exception e) {
             }
-            System.out.println(Constats.MSG_DATA_LOADED);
+            
 
         } else if (args[0].contains("u")) {
             System.out.println(Constats.MSG_LOADING);
@@ -157,9 +161,10 @@ public class EmployeeManager {
                     }
                 }
                 writeEmployees(splitted);
+                System.out.println(Constats.MSG_DATA_UPDATED);
             } catch (Exception e) {
             }
-            System.out.println(Constats.MSG_DATA_UPDATED);
+            
 
         } else if (args[0].contains("d")) {
             System.out.println(Constats.MSG_LOADING);
@@ -169,10 +174,11 @@ public class EmployeeManager {
                 List<String> list = new ArrayList<>(Arrays.asList(splitted));
                 list.remove(substring);
                 writeEmployees(list.toArray(new String[0]));
+                System.out.println(Constats.MSG_DATA_DELETED);
             } catch (Exception e) {
 
             }
-            System.out.println(Constats.MSG_DATA_DELETED);
+            
         }else {
             System.out.println(Constats.MSG_INVALID_ARGS);
         }
