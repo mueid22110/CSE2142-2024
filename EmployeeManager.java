@@ -131,7 +131,7 @@ public class EmployeeManager {
                 boolean inWord = false;
                 int count = 0;
                 for (char c : chars) {
-                    if (c == ' ') {
+                    if (c == ',') {
                         if (!inWord) {
                             count++;
                             inWord = true;
@@ -139,7 +139,7 @@ public class EmployeeManager {
                             inWord = false;
                         }
                     }
-                }
+                }count++;
                 System.out.println(count + Constats.MSG_WORDS_FOUND);
             } catch (Exception e) {
             }
