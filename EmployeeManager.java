@@ -20,6 +20,7 @@ class Constats {
     public static final String MSG_DATA_UPDATED = "Data Updated.";
     public static final String MSG_DATA_DELETED = "Data Deleted.";
     public static final String MSG_EMPLOYEE_FOUND = "Employee found!";
+    public static final String MSG_EMPLOYEE_NOT_FOUND = "Employee not found!";
     public static final String MSG_WORDS_FOUND = " word(s) found ";
 }
 public class EmployeeManager {
@@ -112,7 +113,11 @@ public class EmployeeManager {
                     if (splitted[i].equals(args[0].substring(1).trim())) {
                         System.out.println(Constats.MSG_EMPLOYEE_FOUND);
                         found = true;
+                    }else {
+                        found = false;
                     }
+                }if (!found){
+                    System.out.println(Constats.MSG_EMPLOYEE_NOT_FOUND);
                 }
             } catch (Exception e) {
             }
@@ -164,6 +169,7 @@ public class EmployeeManager {
                 list.remove(substring);
                 writeEmployees(list.toArray(new String[0]));
             } catch (Exception e) {
+
             }
             System.out.println(Constats.MSG_DATA_DELETED);
         }
